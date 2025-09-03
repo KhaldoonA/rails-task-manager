@@ -1,0 +1,35 @@
+<div class="container">
+  <h1><%= @project.name %></h1>
+  <p style="font-size: 1.1rem; color: #4a5568; margin-bottom: 2rem;"><%= @project.description %></p>
+  
+  <h2>Tasks</h2>
+  <p><%= link_to "Add New Task", new_project_task_path(@project), class: "btn btn-primary" %></p>
+  
+  <% if @tasks.any? %>
+    <% @tasks.each do |task| %>
+      <div class="card">
+        <h4 style="color: #2d3748; margin-bottom: 0.5rem;"><%= task.title %></h4>
+        <p><%= task.description %></p>
+        <p><strong>Status:</strong> <span style="color: #4299e1;"><%= task.status.humanize %></span></p>
+        <p><strong>Priority:</strong> <span style="color: #ed8936;"><%= task.priority.humanize %></span></p>
+        <p><strong>Due:</strong> <%= task.due_date %></p>
+        <div style="margin-top: 1rem;">
+          <%= link_to "Edit", edit_project_task_path(@project, task), class: "btn btn-primary", style: "margin-right: 0.5rem;" %>
+          <%= button_to "Delete", project_task_path(@project, task), 
+              method: :delete,
+              confirm: "Are you sure?",
+              style: "display: inline; background: #e53e3e; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="card">
+      <p>No tasks yet. <%= link_to "Add the first task!", new_project_task_path(@project), class: "btn btn-primary" %></p>
+    </div>
+  <% end %>
+  
+  <div style="margin-top: 2rem;">
+    <%= link_to "Edit Project", edit_project_path(@project), class: "btn btn-primary", style: "margin-right: 1rem;" %>
+    <%= link_to "← All Projects", projects_path %>
+  </div>
+</div>

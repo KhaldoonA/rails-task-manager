@@ -1,0 +1,22 @@
+<div class="container">
+  <h1>Task Manager Dashboard</h1>
+  
+  <div class="dashboard-grid">
+    <div class="stat-card bg-blue">
+      <h3>Projects</h3>
+      <p class="number"><%= @stats[:total_projects] %></p>
+    </div>
+    <div class="stat-card bg-green">
+      <h3>Total Tasks</h3>
+      <p class="number"><%= @stats[:total_tasks] %></p>
+    </div>
+    <div class="stat-card bg-yellow">
+      <h3>Completed</h3>
+      <p class="number"><%= @stats[:completed_tasks] %></p>
+    </div>
+    <div class="stat-card bg-red">
+      <h3>Pending</h3>
+      <p class="number"><%= @stats[:pending_tasks] %></p>
+    </div>
+  </div>
+</div>

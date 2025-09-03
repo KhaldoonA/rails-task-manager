@@ -1,0 +1,55 @@
+<div>
+  <h1>New Task for <%= @project.name %></h1>
+  
+  <%= form_with model: [@project, @task] do |form| %>
+    <% if @task.errors.any? %>
+      <div style="color: red;">
+        <h4><%= pluralize(@task.errors.count, "error") %> prohibited this task from being saved:</h4>
+        <ul>
+          <% @task.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <p>
+      <%= form.label :title %>
+      <%= form.text_field :title %>
+    </p>
+
+    <p>
+      <%= form.label :description %>
+      <%= form.text_area :description, rows: 3 %>
+    </p>
+
+    <p>
+      <%= form.label :status %>
+      <%= form.select :status, options_for_select([
+        ['To Do', 'todo'],
+        ['In Progress', 'in_progress'],
+        ['Completed', 'completed']
+      ], @task.status), { prompt: 'Select status' } %>
+    </p>
+
+    <p>
+      <%= form.label :priority %>
+      <%= form.select :priority, options_for_select([
+        ['Low', 'low'],
+        ['Medium', 'medium'],
+        ['High', 'high']
+      ], @task.priority), { prompt: 'Select priority' } %>
+    </p>
+
+    <p>
+      <%= form.label :due_date %>
+      <%= form.date_field :due_date %>
+    </p>
+
+    <p>
+      <%= form.submit %>
+    </p>
+  <% end %>
+
+  <p><%= link_to "Back to Project", @project %></p>
+</div>

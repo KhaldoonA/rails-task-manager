@@ -1,0 +1,28 @@
+<div class="container">
+  <h1>My Projects</h1>
+  
+  <p><%= link_to "New Project", new_project_path, class: "btn btn-primary" %></p>
+  
+  <% if @projects.any? %>
+    <% @projects.each do |project| %>
+      <div class="card">
+        <h3><%= link_to project.name, project, style: "text-decoration: none; color: #4a5568;" %></h3>
+        <p><%= project.description %></p>
+        <p><strong>Tasks:</strong> <%= project.tasks.count %></p>
+        <div style="margin-top: 1rem;">
+          <%= link_to "View", project, class: "btn btn-primary", style: "margin-right: 0.5rem;" %>
+          <%= link_to "Edit", edit_project_path(project), class: "btn btn-primary", style: "margin-right: 0.5rem;" %>
+          <%= button_to "Delete", project, method: :delete, 
+                        confirm: "Are you sure?",
+                        style: "display: inline; background: #e53e3e; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="card">
+      <p>No projects yet. <%= link_to "Create your first project!", new_project_path, class: "btn btn-primary" %></p>
+    </div>
+  <% end %>
+  
+  <p style="margin-top: 2rem;"><%= link_to "← Back to Dashboard", root_path %></p>
+</div>
